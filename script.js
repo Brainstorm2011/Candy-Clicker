@@ -8,6 +8,8 @@ let rebirth = 1;
 
 let aborted = false;
 
+let pyLogic = null
+
 let activationCode = "";
 
 let mouseY = 0;
@@ -495,6 +497,16 @@ async function selectCodeOutput() {
     } else {
         new Candy("diamondCandy", 1_000_000_000, "images/Regular Candy.svg");
     }
+}
+
+async function initPy() {
+    const pyodide = await loadPyodide();
+
+    const response = await fetch("main.py");
+    const pythonCode = await response.text();
+    pyodide.FS.writeFile("main.py", pythonCode);
+
+    pyLogic = pyodide.pyimport("main");
 }
 
 function createSave() {
