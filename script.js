@@ -123,6 +123,7 @@ function loadUpgrades() {
 const RESET_BUTTON = document.getElementById("reset");
 const REBIRTH_BUTTON = document.getElementById("rebirth");
 const CODE_BUTTON = document.getElementById("codeButton");
+const SAVE_BUTTON = document.getElementById("savebutton");
 
 const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 const maxTrackHeight = window.innerHeight - 50;
