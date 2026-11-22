@@ -509,9 +509,13 @@ async function initPy() {
     pyLogic = pyodide.pyimport("main");
 }
 
-function createSave() {
-    return null
+async function createSave() {
+    await pythonready;
+    const content = [candy, clickPower, candyPerSecond, candySpawn, candyTime, devastationSpawnChance, robberSpawnChance, demonSpawnChance, threshold, rebirth]
+    pyLogic.saveFile(content);
 }
+
+const pythonready = initPy()
 
 loadUpgrades();
 runCPS();
