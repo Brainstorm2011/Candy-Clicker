@@ -348,6 +348,7 @@ input[type="file"] {
 }
 
 .fileselect {
+    display: inline-flex;
     background-color: black;
     color: white;
     border: 2px solid black;
@@ -355,6 +356,8 @@ input[type="file"] {
     height: 20%;
     font-size: 25px;
     border-radius: 20px;
-    text-align: center;
+    justify-content: center;
+    align-items: center;
     margin-left: 10px;
+    box-sizing: border-box;
 }
