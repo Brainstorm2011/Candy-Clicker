@@ -512,7 +512,7 @@ async function initPy() {
 async function createSave() {
     await pythonready;
     const content = [candy, clickPower, candyPerSecond, candySpawn, candyTime, devastationSpawnChance, robberSpawnChance, demonSpawnChance, threshold, rebirth]
-    filename = pyLogic.saveFile(content);
+    const filename = pyLogic.saveFile(content);
     const fileContent = pyodide.FS.readFile(filename, { encoding: "utf8" });
 
     const blob = new Blob([fileContent], { type: "text/plain;charset=utf-8" });
