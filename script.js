@@ -514,6 +514,7 @@ async function createSave() {
     const content = [candy, clickPower, candyPerSecond, candySpawn, candyTime, devastationSpawnChance, robberSpawnChance, demonSpawnChance, threshold, rebirth]
     const filename = pyLogic.saveFile(content);
     const fileContent = pyodide.FS.readFile(filename, { encoding: "utf8" });
+    pyodide.FS.unlink(filename);
 
     const blob = new Blob([fileContent], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
