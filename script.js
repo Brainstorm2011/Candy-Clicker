@@ -146,7 +146,7 @@ RESET_BUTTON.addEventListener("click", resetGame);
 
 REBIRTH_BUTTON.addEventListener("click", rebirthPurchased);
 CODE_BUTTON.addEventListener("click", askCode);
-SAVE_BUTTON.addEventListener("click", craeteSave)
+SAVE_BUTTON.addEventListener("click", createSave);
 
 window.addEventListener("pagehide", () => {aborted = true;});
 
@@ -495,6 +495,10 @@ async function selectCodeOutput() {
     } else {
         new Candy("diamondCandy", 1_000_000_000, "images/Regular Candy.svg");
     }
+}
+
+function createSave() {
+    return null
 }
 
 loadUpgrades();
