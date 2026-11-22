@@ -512,7 +512,20 @@ async function initPy() {
 async function createSave() {
     await pythonready;
     const content = [candy, clickPower, candyPerSecond, candySpawn, candyTime, devastationSpawnChance, robberSpawnChance, demonSpawnChance, threshold, rebirth]
-    pyLogic.saveFile(content);
+    filename = pyLogic.saveFile(content);
+    const fileContent = pyodide.FS.readFile(filename, { encoding: "utf8" });
+
+    const blob = new Blob([fileContent], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
 }
 
 const pythonready = initPy()
